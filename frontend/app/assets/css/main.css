@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "IBM Plex Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm amber accent — not purple, not neon green */
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #0c0d10;
+}
+
+body {
+  color: #e8e6e3;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft vignette background without gradients looking "AI" */
+.wl-shell {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(251, 191, 36, 0.06), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(120, 140, 160, 0.05), transparent 50%),
+    #0c0d10;
+}
+
+.wl-card {
+  background: rgba(22, 24, 29, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.wl-card-hover {
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.wl-card-hover:hover {
+  border-color: rgba(251, 191, 36, 0.22);
+}
+
+.wl-muted {
+  color: #9a9690;
+}
+
+.wl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.wl-chip-free {
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+}
+
+.wl-chip-reserved {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(251, 191, 36, 0.55);
+  outline-offset: 2px;
+}

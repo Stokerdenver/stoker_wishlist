@@ -1,0 +1,29 @@
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# python
+backend/.venv/
+backend/**/__pycache__/
+backend/**/*.py[cod]
+backend/.pytest_cache/
+backend/data/*.db
+backend/data/*.db-*
+backend/*.egg-info/
+backend/dist/
+backend/.ruff_cache/
+
+# node / nuxt
+frontend/node_modules/
+frontend/.nuxt/
+frontend/.output/
+frontend/dist/
+frontend/.data/
+frontend/.cache/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log

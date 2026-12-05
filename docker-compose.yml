@@ -1,0 +1,25 @@
+services:
+  api:
+    image: python:3.13-slim
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: bash -lc "pip install -e '.[dev]' 2>/dev/null; pip install fastapi 'uvicorn[standard]' aiosqlite httpx beautifulsoup4 slowapi pydantic-settings && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /app/data/wishlist.db
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+
+  web:
+    image: node:22-bookworm
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: bash -lc "npm install && npm run dev -- --host 0.0.0.0 --port 3000"
+    ports:
+      - "3000:3000"
+    environment:
+      NUXT_PUBLIC_API_BASE: http://localhost:8000
+    depends_on:
+      - api
