@@ -66,7 +66,7 @@ function reset() {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <p class="text-sm font-medium text-amber-300/90">
+      <p class="text-sm font-medium text-primary">
         Без регистрации
       </p>
       <h1 class="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
@@ -108,9 +108,12 @@ function reset() {
             <p class="text-sm font-medium text-zinc-200">
               Скрывать от меня брони
             </p>
-            <p class="mt-1 text-sm text-zinc-500">
+            <p class="mt-1 text-sm leading-relaxed text-zinc-300">
               На админ-странице не будут видны статусы и имена — сюрприз сохранится.
               Публичная страница покажет всё как обычно.
+            </p>
+            <p class="mt-1 text-sm leading-relaxed text-zinc-300">
+              Это необязательно: скрытие просто включено по умолчанию.
             </p>
           </div>
         </div>
@@ -143,14 +146,10 @@ function reset() {
             <h2 class="text-xl font-semibold text-zinc-50">
               «{{ created.title }}» готов
             </h2>
-            <p class="mt-1 text-sm text-zinc-400">
-              Сохраните админ-ссылку сейчас. Если потеряете — восстановить нельзя.
+            <p class="mt-1 text-sm leading-relaxed text-zinc-300">
+              Публичную ссылку можно отправить друзьям. Админскую — только себе.
             </p>
           </div>
-        </div>
-
-        <div class="rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-2.5 text-sm text-amber-100">
-          Админ-ссылка содержит секретный ключ в `#key=...`. Не публикуйте её и не кидайте в общий чат.
         </div>
 
         <LinkCopyRow
@@ -164,7 +163,23 @@ function reset() {
           :value="created.adminUrl"
           hint="Только для вас: добавление и редактирование подарков"
           tone="admin"
-        />
+        >
+          <template #alert>
+            <div class="mb-3 space-y-2">
+              <p class="inline-flex items-center gap-1.5 rounded-md bg-primary px-2 py-1 text-xs font-bold tracking-wide text-inverted">
+                <UIcon
+                  name="i-lucide-triangle-alert"
+                  class="size-3.5 shrink-0"
+                />
+                ВНИМАНИЕ!
+              </p>
+              <p class="text-sm leading-relaxed text-zinc-100">
+                Сохраните админ-ссылку сейчас. Если потеряете её, восстановить нельзя.
+                Не публикуйте её и не отправляйте в общий чат.
+              </p>
+            </div>
+          </template>
+        </LinkCopyRow>
 
         <div class="flex flex-col gap-2 sm:flex-row">
           <UButton

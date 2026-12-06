@@ -110,7 +110,7 @@ function canUnreserve(itemId: string) {
 
     <template v-else-if="wishlist">
       <header class="space-y-2">
-        <p class="text-xs font-medium uppercase tracking-wide text-zinc-500">
+        <p class="text-xs font-medium uppercase tracking-wide text-zinc-300">
           Публичный вишлист
         </p>
         <h1 class="text-2xl font-semibold text-zinc-50 sm:text-3xl">
@@ -132,7 +132,7 @@ function canUnreserve(itemId: string) {
         <p class="mt-3 text-zinc-300">
           Пока нет подарков
         </p>
-        <p class="mt-1 text-sm text-zinc-500">
+        <p class="mt-1 text-sm text-zinc-300">
           Владелец ещё ничего не добавил.
         </p>
       </div>

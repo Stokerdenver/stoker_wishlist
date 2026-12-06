@@ -234,7 +234,7 @@ const adminUrl = computed(() => {
       <header class="space-y-3">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p class="text-xs font-medium uppercase tracking-wide text-amber-300/80">
+            <p class="text-xs font-medium uppercase tracking-wide text-primary">
               Редактор
             </p>
             <h1 class="mt-1 text-2xl font-semibold text-zinc-50 sm:text-3xl">
@@ -283,7 +283,7 @@ const adminUrl = computed(() => {
         <p class="mt-3 text-zinc-300">
           Список пуст
         </p>
-        <p class="mt-1 text-sm text-zinc-500">
+        <p class="mt-1 text-sm text-zinc-300">
           Добавьте первый подарок — можно вставить ссылку с маркетплейса.
         </p>
         <UButton
@@ -324,13 +324,13 @@ const adminUrl = computed(() => {
           >
             <UFormField
               label="Ссылка на товар"
-              hint="Ozon, WB и другие сайты иногда блокируют превью — тогда заполните поля вручную"
+              hint="Маркетплейсы иногда блокируют превью — тогда заполните поля вручную"
             >
               <div class="flex flex-col gap-2 sm:flex-row">
                 <UInput
                   v-model="form.url"
                   size="lg"
-                  placeholder="https://..."
+                  placeholder="https://example.com/product"
                   class="w-full"
                 />
                 <UButton
@@ -407,7 +407,7 @@ const adminUrl = computed(() => {
               <UInput
                 v-model="form.image_url"
                 size="lg"
-                placeholder="https://..."
+                placeholder="https://example.com/product"
                 class="w-full"
               />
             </UFormField>

@@ -58,7 +58,7 @@ const reserved = computed(() => {
                 :href="item.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-amber-300"
+                class="hover:text-primary"
               >{{ item.title }}</a>
               <span v-else>{{ item.title }}</span>
             </h3>
@@ -70,7 +70,7 @@ const reserved = computed(() => {
             </p>
             <p
               v-if="item.note"
-              class="text-sm text-zinc-500"
+              class="text-sm leading-relaxed text-zinc-300"
             >
               {{ item.note }}
             </p>

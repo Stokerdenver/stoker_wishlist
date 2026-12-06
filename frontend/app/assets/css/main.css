@@ -4,18 +4,18 @@
 @theme static {
   --font-sans: "IBM Plex Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 
-  /* Warm amber accent — not purple, not neon green */
-  --color-amber-50: #fffbeb;
-  --color-amber-100: #fef3c7;
-  --color-amber-200: #fde68a;
-  --color-amber-300: #fcd34d;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
-  --color-amber-700: #b45309;
-  --color-amber-800: #92400e;
-  --color-amber-900: #78350f;
-  --color-amber-950: #451a03;
+  /* Muted dusty rose → mauve. Dark mode uses 400 as the solid accent. */
+  --color-blush-50: #fbf7f9;
+  --color-blush-100: #f4e8ee;
+  --color-blush-200: #ead5e0;
+  --color-blush-300: #e0c2d2;
+  --color-blush-400: #d5a6c2;
+  --color-blush-500: #8f5874;
+  --color-blush-600: #7a4a64;
+  --color-blush-700: #643c52;
+  --color-blush-800: #4e2e40;
+  --color-blush-900: #3a2230;
+  --color-blush-950: #24141d;
 }
 
 html,
@@ -29,11 +29,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Soft vignette background without gradients looking "AI" */
 .wl-shell {
   min-height: 100dvh;
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(251, 191, 36, 0.06), transparent 55%),
+    radial-gradient(1200px 600px at 10% -10%, rgba(213, 166, 194, 0.08), transparent 55%),
     radial-gradient(900px 500px at 100% 0%, rgba(120, 140, 160, 0.05), transparent 50%),
     #0c0d10;
 }
@@ -50,11 +49,11 @@ body {
 }
 
 .wl-card-hover:hover {
-  border-color: rgba(251, 191, 36, 0.22);
+  border-color: rgba(213, 166, 194, 0.35);
 }
 
 .wl-muted {
-  color: #9a9690;
+  color: #a1a1aa;
 }
 
 .wl-chip {
@@ -74,11 +73,43 @@ body {
 }
 
 .wl-chip-reserved {
-  background: rgba(251, 191, 36, 0.12);
-  color: #fbbf24;
+  background: rgba(213, 166, 194, 0.16);
+  color: #f8e7ef;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(251, 191, 36, 0.55);
+  outline: 2px solid rgba(213, 166, 194, 0.9);
   outline-offset: 2px;
+}
+
+/* Default placeholder is zinc-500 (~3.7:1 on the field). Keep it secondary, but readable. */
+input::placeholder,
+textarea::placeholder {
+  color: #b0b0ba;
+  opacity: 1;
+}
+
+/* Solid accent stays light enough for dark label text, including hover. */
+[data-slot="base"].bg-primary:hover,
+[data-slot="base"].bg-primary:active {
+  background-color: var(--color-blush-300);
+}
+
+/* A leading icon in normal flow pushes the label right of center.
+   On full-width buttons, pin the icon and center the text. */
+[data-slot="base"].w-full:has([data-slot="leadingIcon"]) {
+  position: relative;
+  padding-inline: 2.75rem;
+}
+
+[data-slot="base"].w-full:has([data-slot="leadingIcon"]) [data-slot="leadingIcon"] {
+  position: absolute;
+  inset-inline-start: 0.85rem;
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+[data-slot="base"].w-full:has([data-slot="leadingIcon"]) [data-slot="label"] {
+  text-align: center;
 }

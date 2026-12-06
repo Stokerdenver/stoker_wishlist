@@ -42,7 +42,7 @@ function formatDate(iso: string) {
       <p class="mt-3 text-zinc-300">
         Пока пусто
       </p>
-      <p class="mt-1 text-sm text-zinc-500">
+      <p class="mt-1 text-sm text-zinc-300">
         Создайте вишлист — ссылка сохранится здесь автоматически.
       </p>
       <UButton
@@ -68,7 +68,7 @@ function formatDate(iso: string) {
             <p class="truncate text-base font-semibold text-zinc-100">
               {{ item.title }}
             </p>
-            <p class="mt-1 text-xs text-zinc-500">
+            <p class="mt-1 text-xs text-zinc-300">
               {{ formatDate(item.createdAt) }} · {{ item.id }}
             </p>
           </div>

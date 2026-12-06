@@ -30,11 +30,12 @@ async function copy() {
   <div
     class="rounded-xl border p-3 sm:p-4"
     :class="tone === 'admin'
-      ? 'border-amber-400/20 bg-amber-400/5'
-      : 'border-white/6 bg-zinc-900/60'"
+      ? 'border-primary/40 bg-primary/10'
+      : 'border-white/10 bg-zinc-900/60'"
   >
+    <slot name="alert" />
     <div class="mb-2 flex items-center justify-between gap-2">
-      <p class="text-xs font-medium uppercase tracking-wide text-zinc-500">
+      <p class="text-xs font-medium uppercase tracking-wide text-zinc-300">
         {{ label }}
       </p>
       <UButton
@@ -46,12 +47,12 @@ async function copy() {
         @click="copy"
       />
     </div>
-    <p class="break-all font-mono text-sm text-zinc-200">
+    <p class="break-all font-mono text-sm text-zinc-100">
       {{ value }}
     </p>
     <p
       v-if="hint"
-      class="mt-2 text-xs text-zinc-500"
+      class="mt-2 text-xs leading-relaxed text-zinc-300"
     >
       {{ hint }}
     </p>

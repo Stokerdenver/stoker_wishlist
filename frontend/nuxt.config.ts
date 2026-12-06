@@ -10,6 +10,14 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Icons used in the UI are bundled here. /api is proxied to FastAPI, so
+  // they must not be loaded from the icon endpoint under /api.
+  icon: {
+    clientBundle: {
+      scan: true
+    }
+  },
+
   colorMode: {
     preference: 'dark',
     fallback: 'dark'

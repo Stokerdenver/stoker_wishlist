@@ -26,10 +26,10 @@ useSeoMeta({
             to="/"
             class="flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight text-zinc-100"
           >
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/20">
+            <span class="inline-flex size-7 items-center justify-center rounded-lg bg-primary text-inverted ring-1 ring-black/25">
               <UIcon
                 name="i-lucide-gift"
-                class="h-4 w-4"
+                class="size-4"
               />
             </span>
             Вишлист
@@ -66,15 +66,9 @@ useSeoMeta({
         </div>
       </header>
 
-      <main class="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
+      <main class="mx-auto w-full max-w-3xl px-4 py-6 pb-12 sm:px-6 sm:py-10 sm:pb-16">
         <NuxtPage />
       </main>
-
-      <footer class="mx-auto max-w-3xl px-4 pb-10 pt-2 sm:px-6">
-        <p class="text-center text-xs text-zinc-600">
-          Без аккаунтов — доступ по секретным ссылкам. Сохраните админ-ссылку.
-        </p>
-      </footer>
     </div>
   </UApp>
 </template>
